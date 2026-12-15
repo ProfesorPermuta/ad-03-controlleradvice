@@ -1,0 +1,29 @@
+### 200
+GET http://localhost:8080/api/users/1
+
+### 404 UserNotFoundException
+GET http://localhost:8080/api/users/99
+
+### 400 tipo incorrecto
+GET http://localhost:8080/api/users/abc
+
+### 409 email duplicado
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{ "name": "Otra Ana", "email": "ana@mail.com" }
+
+### 400 validación
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{ "name": "", "email": "no-es-email" }
+
+### 400 JSON mal formado
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{ "name": "Ana", 
+
+### 500 error genérico
+GET http://localhost:8080/api/users/boom
